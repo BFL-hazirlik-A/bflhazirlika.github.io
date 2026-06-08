@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJDAR ANIK — The World Hyper Star ⭐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Permanent+Marker&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --banana: #FFE135;
+      --hot-pink: #FF2D78;
+      --electric-blue: #00C3FF;
+      --deep-purple: #2D0063;
+      --lime: #A8FF00;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--deep-purple);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0040 0%, #2D0063 40%, #00001a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    /* Animated stars background */
+    .stars {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      background: var(--banana);
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(1); }
+      to   { opacity: 1;   transform: scale(1.4); }
+    }
+
+    .hero-badge {
+      background: var(--hot-pink);
+      color: white;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 0.9rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .hero h1 {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      line-height: 0.9;
+      color: var(--banana);
+      text-shadow:
+        4px 4px 0 var(--hot-pink),
+        8px 8px 0 rgba(255,45,120,0.3);
+      margin-bottom: 0.5rem;
+      animation: wobble 3s ease-in-out infinite;
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    .hero-subtitle {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      color: var(--electric-blue);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .muz-emoji {
+      font-size: 4rem;
+      display: inline-block;
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 2px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      padding: 5rem 1.5rem;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== BIO ===== */
+    .bio-section {
+      background: linear-gradient(180deg, #1a0040 0%, #0a0020 100%);
+    }
+    .bio-section .section-title { color: var(--banana); }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 640px) { .bio-grid { grid-template-columns: 1fr; } }
+
+    .bio-card {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,225,53,0.2);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .bio-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--banana);
+    }
+    .bio-card h3 {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.4rem;
+      color: var(--hot-pink);
+      margin-bottom: 0.75rem;
+    }
+    .bio-card p {
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+    }
+    .bio-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* ===== FACTS ===== */
+    .facts-section {
+      background: var(--hot-pink);
+    }
+    .facts-section .section-title { color: var(--banana); }
+    .facts-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .fact-item {
+      background: rgba(0,0,0,0.2);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .fact-item .num {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 2.5rem;
+      color: var(--banana);
+      display: block;
+    }
+    .fact-item span:last-child {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== SONGS ===== */
+    .songs-section {
+      background: linear-gradient(180deg, #0a0020 0%, #0d0030 100%);
+    }
+    .songs-section .section-title { color: var(--lime); }
+
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .song-card {
+      background: rgba(168,255,0,0.05);
+      border: 2px solid rgba(168,255,0,0.2);
+      border-radius: 1rem;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .song-card:hover {
+      background: rgba(168,255,0,0.12);
+      border-color: var(--lime);
+      transform: scale(1.03);
+    }
+    .song-num {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.6rem;
+      color: rgba(168,255,0,0.4);
+      min-width: 2rem;
+    }
+    .song-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline-section {
+      background: var(--deep-purple);
+    }
+    .timeline-section .section-title { color: var(--electric-blue); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.35rem;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--electric-blue), var(--hot-pink));
+      border-radius: 3px;
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 2.5rem 1.5rem;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -1.7rem;
+      top: 0.3rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--banana);
+      border: 3px solid var(--deep-purple);
+    }
+    .tl-year {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.1rem;
+      color: var(--banana);
+      margin-bottom: 0.3rem;
+    }
+    .tl-text {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+
+    /* ===== QUOTE ===== */
+    .quote-section {
+      background: var(--banana);
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+    .quote-section blockquote {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      color: var(--deep-purple);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+    .quote-section cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.2rem;
+      color: var(--hot-pink);
+      font-style: normal;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0a0015;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1px;
+    }
+    footer span {
+      color: var(--hot-pink);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-badge">⭐ THE WORLD HYPER STAR ⭐</div>
+  <h1>AJDAR</h1>
+  <div class="hero-subtitle">Anık &nbsp;|&nbsp; Şarkıcı &nbsp;|&nbsp; Besteci &nbsp;|&nbsp; Efsane</div>
+  <div class="muz-emoji">🍌</div>
+  <div class="scroll-hint">▼ &nbsp; KEŞFETMEYİ UNUT &nbsp; ▼</div>
+</section>
+
+<!-- BIO -->
+<section class="bio-section">
+  <div class="container">
+    <h2 class="section-title">Kim Bu Adam? 🤔</h2>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <span class="icon">🌍</span>
+        <h3>Köken</h3>
+        <p>Gerçek adı <strong>Mehmet Anık</strong> olan Ajdar, 10 Şubat 1973'te Mardin'in Savur ilçesinde dünyaya geldi. Kürt asıllı Türk sanatçı, çocukluk yıllarını Güneydoğu Anadolu'nun sıcak topraklarında geçirdi ve sonra İstanbul'a taşındı.</p>
+      </div>
+      <div class="bio-card">
+        <span class="icon">🔧</span>
+        <h3>Mühendisten Yıldıza</h3>
+        <p>Trakya Üniversitesi Makine Mühendisliği'nden <strong>1994</strong>'te mezun olan Ajdar, yaklaşık 8 yıl mühendis olarak çalıştı. Ardından hayatının dönüm noktasını yaşayarak müzik dünyasına adım attı.</p>
+      </div>
+      <div class="bio-card">
+        <span class="icon">🎤</span>
+        <h3>Popstar Efsanesi</h3>
+        <p>2003'te Popstar Türkiye seçmelerinde sahneye çıkan Ajdar, özgüveni ve sıradışı tarzyıyla tüm Türkiye'nin diline düştü. "Çikita Muz" şarkısı onu kalıcı bir pop kültürü ikonu haline getirdi.</p>
+      </div>
+      <div class="bio-card">
+        <span class="icon">🌹</span>
+        <h3>Roses of AJDAR</h3>
+        <p>Kendine has hayran kitlesine bizzat <strong>"Roses of AJDAR"</strong> adını veren sanatçı, kendini önce "popstar", sonra "hiperstar", en sonunda da <em>"The World Hyper Star"</em> olarak ilan etti. Çıtayı hep en üste koydu!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts-section">
+  <div class="container">
+    <h2 class="section-title">Sayılarla Ajdar 📊</h2>
+    <div class="facts-list">
+      <div class="fact-item">
+        <span class="num">53</span>
+        <span>Yaşında (2026)</span>
+      </div>
+      <div class="fact-item">
+        <span class="num">2000</span>
+        <span>Müzik Kariyeri Başlangıcı</span>
+      </div>
+      <div class="fact-item">
+        <span class="num">15+</span>
+        <span>Şarkı</span>
+      </div>
+      <div class="fact-item">
+        <span class="num">∞</span>
+        <span>Özgüven</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SONGS -->
+<section class="songs-section">
+  <div class="container">
+    <h2 class="section-title">🎵 Unutulmaz Şarkılar</h2>
+    <div class="songs-grid">
+      <div class="song-card"><span class="song-num">01</span><span class="song-name">Çikita Muz 🍌</span></div>
+      <div class="song-card"><span class="song-num">02</span><span class="song-name">Nane Şekeri</span></div>
+      <div class="song-card"><span class="song-num">03</span><span class="song-name">Çatla Patla</span></div>
+      <div class="song-card"><span class="song-num">04</span><span class="song-name">Haydi de Haydi Dünya</span></div>
+      <div class="song-card"><span class="song-num">05</span><span class="song-name">Tuğba Tuğba</span></div>
+      <div class="song-card"><span class="song-num">06</span><span class="song-name">Kon Kon</span></div>
+      <div class="song-card"><span class="song-num">07</span><span class="song-name">Sıfır Beden</span></div>
+      <div class="song-card"><span class="song-num">08</span><span class="song-name">Şahdamar</span></div>
+      <div class="song-card"><span class="song-num">09</span><span class="song-name">90 60 90</span></div>
+      <div class="song-card"><span class="song-num">10</span><span class="song-name">Aşk Bu Mu?</span></div>
+      <div class="song-card"><span class="song-num">11</span><span class="song-name">Parmak Parmak</span></div>
+      <div class="song-card"><span class="song-num">12</span><span class="song-name">Neler Neler</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="container">
+    <h2 class="section-title">Kariyer Yolculuğu 🚀</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1973</div>
+        <div class="tl-text">Mardin, Savur'da dünyaya geldi. Dünya daha ne geldiğini bilmiyordu.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1994</div>
+        <div class="tl-text">Trakya Üniversitesi Makine Mühendisliği'nden mezun oldu. 8 yıl boyunca aslında bir mühendismiş gibi yaşadı.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2000</div>
+        <div class="tl-text">Müzik kariyerine ilk adımı attı. Mühendisliği bıraktı, sahneyi seçti.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2003</div>
+        <div class="tl-text">Popstar Türkiye seçmeleri. Tüm Türkiye onunla tanıştı. "Çikita Muz" klibi yayınlandı ve internet çöktü (neredeyse).</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2005</div>
+        <div class="tl-text">"Popstar" unvanı yetmedi. Kendini "Hiperstar" ilan etti.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2009</div>
+        <div class="tl-text">Flash TV'de "Her Cevhere Bir Altın" yarışmasında jüri üyeliği yaptı.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2012</div>
+        <div class="tl-text">"Şahdamar" şarkısıyla tekrar gündemin zirvesine çıktı.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2010→∞</div>
+        <div class="tl-text">"The World Hyper Star" unvanını aldı. Çıta en üstte, kariyer devam ediyor.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <blockquote>
+    "Dünyada bir tane Ajdar var, o da benim."
+  </blockquote>
+  <cite>— Ajdar Anık, The World Hyper Star</cite>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Sevgiyle yapıldı &nbsp;<span>🍌</span>&nbsp; Tüm haklar "Roses of AJDAR"a aittir &nbsp;<span>🌹</span></p>
+  <p style="margin-top:0.5rem;">© 2024 ajdar-fan-site</p>
+</footer>
+
+<script>
+  // Generate twinkling stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 4 + 1;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 3}s;
+      animation-duration: ${1.5 + Math.random() * 2}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.bio-card, .song-card, .tl-item, .fact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
